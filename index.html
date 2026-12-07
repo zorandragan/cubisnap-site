@@ -3,63 +3,262 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CubiSnap – Stockpile volume with LiDAR</title>
-<meta name="description" content="Measure the volume and weight of stockpiles with the LiDAR scanner of your iPhone Pro. Gravel, sand, soil, rubble, compost, grain.">
-<link rel="stylesheet" href="style.css">
+<title>CubiSnap – Measure piles, containers and holes with LiDAR</title>
+<meta name="description" content="CubiSnap turns your iPhone Pro into a volume meter. Scan a stockpile, a container or a hole with LiDAR and get cubic metres and tonnes in about a minute.">
+<meta name="theme-color" content="#0e0f11">
+<meta property="og:title" content="CubiSnap – Snap the volume">
+<meta property="og:description" content="Measure piles, containers and holes with your iPhone's LiDAR. Cubic metres and tonnes in about a minute.">
+<meta property="og:image" content="img/use-piles.jpg">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header>
-  <a class="brand" href="./">Cubi<span>Snap</span></a>
-  <nav><a href="#deutsch">Deutsch</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
-</header>
-<main>
-  <h1>How much material is in that pile?</h1>
-  <p class="lead">CubiSnap turns your iPhone Pro into a stockpile measuring tool. Walk around a heap, tap around its foot, and get volume and estimated weight on the spot.</p>
-  <img class="hero" src="hero.jpg" alt="Piles of gravel, soil and broken concrete on a construction site">
 
-  <h2>How it works</h2>
-  <ol>
-    <li><b>Scan</b> – walk slowly around the pile. The LiDAR scanner builds a 3D net of its surface.</li>
-    <li><b>Mark the base</b> – tap points on the ground around the foot of the pile.</li>
-    <li><b>Measure</b> – volume, length, width, height, footprint and estimated weight.</li>
-  </ol>
-
-  <div class="grid">
-    <div class="card"><b>Construction</b>Gravel, sand, soil, crushed stone, rubble, excavated earth.</div>
-    <div class="card"><b>Farms</b>Grain, compost, manure, silage, wood chips.</div>
-    <div class="card"><b>Containers</b>Skips, truck and trailer beds, boxes and round bins, with fill level.</div>
-    <div class="card"><b>Reports</b>Projects, GPS map, photos, CSV for Excel, 3D export as OBJ or PLY.</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon.png" alt=""><span class="word">Cubi<span>Snap</span></span></a>
+    <nav>
+      <a href="#uses" data-i18n="nav_uses">Use cases</a>
+      <a href="#how" data-i18n="nav_how">How it works</a>
+      <a href="#features" data-i18n="nav_features">Features</a>
+      <a href="#faq">FAQ</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <button class="lang" id="lang" type="button" aria-label="Sprache wechseln / switch language">DE</button>
   </div>
+</header>
 
-  <h2>Private by design</h2>
-  <p>No account, no cloud, no tracking. Your measurements stay on your iPhone until you share them. <a href="privacy.html">Privacy policy</a></p>
-
-  <h2>Requirements</h2>
-  <p>An iPhone or iPad with a LiDAR scanner: iPhone 12 Pro or Pro Max and every later Pro or Pro Max model, or an iPad Pro with LiDAR.</p>
-  <p class="note">Volumes and weights are estimates. Accuracy depends on scan coverage, lighting and the real density of the material. For billing, check against a weighbridge.</p>
-
-  <section class="lang" id="deutsch" lang="de">
-    <h1>Wie viel Material liegt in diesem Haufen?</h1>
-    <p class="lead">CubiSnap macht Ihr iPhone Pro zum Messgerät für Schüttgut. Um den Haufen gehen, rund um den Fuss tippen und sofort Volumen und geschätztes Gewicht erhalten.</p>
-    <h2>So funktioniert es</h2>
-    <ol>
-      <li><b>Scannen</b> – langsam um den Haufen gehen. Der LiDAR-Scanner erstellt ein 3D-Netz der Oberfläche.</li>
-      <li><b>Basis markieren</b> – Punkte auf dem Boden rund um den Fuss des Haufens antippen.</li>
-      <li><b>Messen</b> – Volumen, Länge, Breite, Höhe, Grundfläche und geschätztes Gewicht.</li>
-    </ol>
-    <div class="grid">
-      <div class="card"><b>Baustelle</b>Kies, Sand, Erde, Schotter, Bauschutt, Aushub.</div>
-      <div class="card"><b>Landwirtschaft</b>Getreide, Kompost, Mist, Silage, Holzschnitzel.</div>
-      <div class="card"><b>Behälter</b>Mulden, Ladeflächen, Kasten und runde Behälter, mit Füllstand.</div>
-      <div class="card"><b>Berichte</b>Projekte, GPS-Karte, Fotos, CSV für Excel, 3D-Export als OBJ oder PLY.</div>
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i><span data-i18n="eyebrow">LiDAR volume meter for iPhone</span></span>
+      <h1 data-i18n-html="h1">Snap the volume.<br><em>Skip the guesswork.</em></h1>
+      <p class="lead" data-i18n="lead">Walk around a pile, tap its foot, done. CubiSnap measures stockpiles, containers and holes with your iPhone's LiDAR scanner and tells you the cubic metres and the tonnes in about a minute.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#download"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1.1 3 1.1.1 2.2-.6 3-1.4z"/></svg><span><small data-i18n="cta_small">Coming soon on the</small><b>App Store</b></span></a>
+        <a class="btn btn-ghost" href="#how" data-i18n="cta_how">See how it works</a>
+      </div>
+      <div class="trust">
+        <span data-i18n="t1">No account</span>
+        <span data-i18n="t2">Works offline</span>
+        <span data-i18n="t3">English &amp; Deutsch</span>
+      </div>
     </div>
-    <h2>Privat von Grund auf</h2>
-    <p>Kein Konto, keine Cloud, kein Tracking. Ihre Messungen bleiben auf Ihrem iPhone, bis Sie sie teilen. <a href="privacy.html#deutsch">Datenschutzerklärung</a></p>
-    <h2>Voraussetzungen</h2>
-    <p>Ein iPhone oder iPad mit LiDAR-Scanner: iPhone 12 Pro oder Pro Max und jedes spätere Pro- oder Pro-Max-Modell oder ein iPad Pro mit LiDAR.</p>
-    <p class="note">Volumen und Gewichte sind Schätzungen. Die Genauigkeit hängt von der Scan-Abdeckung, dem Licht und der tatsächlichen Dichte des Materials ab. Für Abrechnungen mit einer Waage prüfen.</p>
-  </section>
+    <div style="position:relative">
+      <div class="phone">
+        <video src="img/hero-loop.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="CubiSnap marking the foot of a gravel pile"></video>
+      </div>
+      <div class="chip c1"><span data-i18n="chip_vol">Volume</span><b>1.01 m³</b></div>
+      <div class="chip c2"><span data-i18n="chip_mass">Est. mass</span><b>1.56 t</b></div>
+      <div class="chip c3" data-i18n="chip_scan">● Good scan · 100% covered</div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section id="uses">
+  <div class="wrap">
+    <div class="kicker rv" data-i18n="uses_k">One app, three jobs</div>
+    <h2 class="rv" data-i18n="uses_h">Piles. Containers. Holes.</h2>
+    <p class="sub rv" data-i18n="uses_sub">Whether the material lies on the ground, sits in a skip or still has to go into a pit, CubiSnap measures it.</p>
+    <div class="uses">
+      <article class="use rv">
+        <img style="object-position:center bottom" src="img/use-piles.jpg" alt="Gravel and soil piles on a building site" loading="lazy">
+        <div><h3 data-i18n="u1_h">Stockpiles &amp; bays</h3><p data-i18n="u1_p">Gravel, sand, soil, rubble, compost, grain, wood chips. Free-standing or against a wall, even if you can only reach one side.</p></div>
+      </article>
+      <article class="use rv">
+        <img src="img/use-containers.jpg" alt="Two builder's tubs filled with soil" loading="lazy">
+        <div><h3 data-i18n="u2_h">Containers</h3><p data-i18n="u2_p">Skips, truck and trailer beds, boxes and round bins. Tap the rim, enter the depth, and see the fill level in percent.</p></div>
+      </article>
+      <article class="use rv">
+        <img src="img/use-holes.jpg" alt="An excavation pit on a building site" loading="lazy">
+        <div><span class="tag" data-i18n="new">New</span><h3 data-i18n="u3_h">Holes &amp; pits</h3><p data-i18n="u3_p">Excavations, trenches, ponds, empty trailers. Get the empty volume and how much material it takes to fill it up.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="kicker rv" data-i18n="how_k">How it works</div>
+    <h2 class="rv" data-i18n="how_h">Three steps. About a minute.</h2>
+    <p class="sub rv" data-i18n="how_sub">No tape measure, no drone, no surveyor. Just the iPhone in your pocket.</p>
+    <div class="steps">
+      <div class="step rv">
+        <div class="phone"><img src="img/screen-scan.jpg" alt="Scanning a pile, the mesh grows over its surface" loading="lazy"></div>
+        <div class="num">1</div><h3 data-i18n="s1_h">Scan</h3><p data-i18n="s1_p">Walk slowly around the pile. A green net shows what the LiDAR scanner has already captured.</p>
+      </div>
+      <div class="step rv">
+        <div class="phone"><img src="img/screen-mark.jpg" alt="Placing points around the foot of the pile" loading="lazy"></div>
+        <div class="num">2</div><h3 data-i18n="s2_h">Tap the foot</h3><p data-i18n="s2_p">Set points where the pile meets the ground. The outline closes by itself.</p>
+      </div>
+      <div class="step rv">
+        <div class="phone"><img src="img/screen-result.jpg" alt="Result screen: 1.65 m³ and 2.56 t" loading="lazy"></div>
+        <div class="num">3</div><h3 data-i18n="s3_h">Get the numbers</h3><p data-i18n="s3_p">Volume, estimated weight with range, size and scan quality. Save it to a project or share it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BAND -->
+<section style="padding:64px 0">
+  <div class="wrap">
+    <div class="band rv">
+      <div><b>~1 min</b><span data-i18n="b1">per measurement</span></div>
+      <div><b>29+</b><span data-i18n="b2">bulk materials built in</span></div>
+      <div><b>3</b><span data-i18n="b3">modes: piles, containers, holes</span></div>
+      <div><b>0</b><span data-i18n="b4">accounts, clouds or trackers</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" style="padding-top:40px">
+  <div class="wrap">
+    <div class="kicker rv" data-i18n="f_k">Built for the yard</div>
+    <h2 class="rv" data-i18n="f_h">Everything after the scan.</h2>
+    <p class="sub rv" data-i18n="f_sub">Measuring is only half the job. CubiSnap keeps your numbers organised and ready to send.</p>
+    <div class="feats">
+      <div class="feat rv"><div class="ic">⚖︎</div><h3 data-i18n="f1_h">Volume to tonnes</h3><p data-i18n="f1_p">Pick a material and get the weight with a realistic range. Add your own materials and densities.</p></div>
+      <div class="feat rv"><div class="ic">◎</div><h3 data-i18n="f2_h">Weighbridge calibration</h3><p data-i18n="f2_p">Weighed a load? Enter the ticket and CubiSnap tunes the density for your material.</p></div>
+      <div class="feat rv"><div class="ic">▦</div><h3 data-i18n="f3_h">Projects &amp; history</h3><p data-i18n="f3_p">Group measurements by site, with totals per project and a map of where each one was taken.</p></div>
+      <div class="feat rv"><div class="ic">▤</div><h3 data-i18n="f4_h">Reports &amp; CSV</h3><p data-i18n="f4_p">Share a report with photos, or export everything as CSV for Excel or your accounting.</p></div>
+      <div class="feat rv"><div class="ic">◇</div><h3 data-i18n="f5_h">3D export</h3><p data-i18n="f5_p">Take the scanned mesh further as an OBJ or PLY file for CAD and 3D tools.</p></div>
+      <div class="feat rv"><div class="ic">✦</div><h3 data-i18n="f6_h">Helps you scan well</h3><p data-i18n="f6_p">Coverage check, step-by-step hints, a built-in light and a guide with real examples.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPLIT: containers & holes -->
+<section style="background:var(--bg2)">
+  <div class="wrap split">
+    <div>
+      <div class="kicker rv" data-i18n="sp_k">More than piles</div>
+      <h2 class="rv" data-i18n="sp_h">How full is it? How much to fill it?</h2>
+      <p class="sub rv" style="margin-bottom:24px" data-i18n="sp_sub">Two questions every site asks every day, answered on the spot.</p>
+      <ul class="checks rv">
+        <li data-i18n="c1">Fill level of skips, truck beds and tubs in percent</li>
+        <li data-i18n="c2">Empty volume of pits, trenches and ponds</li>
+        <li data-i18n="c3">“Fill needed”: the tonnes of material to fill a hole up</li>
+        <li data-i18n="c4">Works on uneven, sloped ground and irregular shapes</li>
+        <li data-i18n="c5">Metric or imperial units</li>
+      </ul>
+    </div>
+    <div class="phones">
+      <div class="phone rv"><img src="img/screen-container.jpg" alt="Container result with fill level 101%" loading="lazy"></div>
+      <div class="phone rv"><img src="img/screen-hole-result.jpg" alt="Hole result: 3.26 m³ empty space, 5.05 t fill needed" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="privacy">
+  <div class="wrap">
+    <div class="kicker rv" data-i18n="p_k">Private by design</div>
+    <h2 class="rv" data-i18n="p_h">Your site. Your data. Your iPhone.</h2>
+    <p class="sub rv" style="margin:0 auto" data-i18n="p_sub">CubiSnap works without an account and without a server. Measurements stay on your device until you decide to share them.</p>
+    <div class="pills rv">
+      <span data-i18n="p1">No sign-up</span><span data-i18n="p2">No cloud</span><span data-i18n="p3">No tracking</span><span data-i18n="p4">Works offline</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap faq">
+    <div class="kicker rv">FAQ</div>
+    <h2 class="rv" data-i18n="q_h">Good to know</h2>
+    <details class="rv"><summary data-i18n="q1">Which iPhone or iPad do I need?</summary><p data-i18n="a1">One with a LiDAR scanner: iPhone 12 Pro or Pro Max and every later Pro or Pro Max model, or an iPad Pro with LiDAR.</p></details>
+    <details class="rv"><summary data-i18n="q2">How accurate is it?</summary><p data-i18n="a2">The iPhone's LiDAR measures to about a centimetre within roughly 5 metres. How close the volume gets depends mostly on how completely the pile is scanned, so CubiSnap shows a scan-quality score with every result. Weight also depends on the real density of the material, which is why you get a range and can calibrate with a weighbridge ticket.</p></details>
+    <details class="rv"><summary data-i18n="q3">How big can a pile be?</summary><p data-i18n="a3">The scanner sees about 5 metres, so walk around larger piles and sweep over every side.</p></details>
+    <details class="rv"><summary data-i18n="q4">Do I need an internet connection?</summary><p data-i18n="a4">No. Scanning, measuring and saving all work offline. Only the map and sharing use the network.</p></details>
+    <details class="rv"><summary data-i18n="q5">Can I use the numbers for invoices?</summary><p data-i18n="a5">CubiSnap gives estimates. For billing, check them against a weighbridge, and use the calibration to make future measurements match your scales.</p></details>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="download">
+  <div class="wrap">
+    <img class="icon rv" src="img/icon.png" alt="CubiSnap app icon">
+    <h2 class="rv" data-i18n="fin_h">Stop guessing. Start snapping.</h2>
+    <p class="sub rv" style="margin:0 auto 30px" data-i18n="fin_sub">CubiSnap is coming to the App Store for iPhone and iPad with LiDAR.</p>
+    <div class="cta rv">
+      <a class="btn btn-primary" href="support.html" data-i18n="fin_btn">Questions? Contact us</a>
+    </div>
+    <p class="note" data-i18n="fin_note">Volumes and weights are estimates. Accuracy depends on scan coverage, lighting and the real density of the material.</p>
+  </div>
+</section>
 </main>
-<footer>© 2026 Zoran Dragan, Switzerland · <a href="support.html">Support</a> · <a href="privacy.html">Privacy / Datenschutz</a></footer>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Zoran Dragan, <span data-i18n="ch">Switzerland</span></span>
+    <span><a href="support.html">Support</a> · <a href="privacy.html" data-i18n="priv">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+const DE={
+ nav_uses:"Einsatz",nav_how:"So geht's",nav_features:"Funktionen",
+ eyebrow:"LiDAR-Volumenmesser fürs iPhone",
+ h1:"Volumen knipsen.<br><em>Statt schätzen.</em>",
+ lead:"Um den Haufen gehen, den Fuss antippen, fertig. CubiSnap misst Haufen, Behälter und Löcher mit dem LiDAR-Scanner Ihres iPhones und zeigt Kubikmeter und Tonnen in etwa einer Minute.",
+ cta_small:"Bald erhältlich im",cta_how:"So funktioniert's",
+ t1:"Kein Konto",t2:"Funktioniert offline",t3:"Deutsch & English",
+ chip_vol:"Volumen",chip_mass:"Gesch. Gewicht",chip_scan:"● Guter Scan · 100 % erfasst",
+ uses_k:"Eine App, drei Aufgaben",uses_h:"Haufen. Behälter. Löcher.",
+ uses_sub:"Ob das Material auf dem Boden liegt, in einer Mulde steckt oder erst noch in eine Grube muss: CubiSnap misst es.",
+ u1_h:"Haufen & Boxen",u1_p:"Kies, Sand, Erde, Bauschutt, Kompost, Getreide, Holzschnitzel. Frei stehend oder an einer Wand, auch wenn nur eine Seite zugänglich ist.",
+ u2_h:"Behälter",u2_p:"Mulden, Lade- und Anhängerflächen, Kästen und runde Behälter. Rand antippen, Tiefe eingeben und den Füllstand in Prozent sehen.",
+ new:"Neu",u3_h:"Löcher & Gruben",u3_p:"Baugruben, Gräben, Teiche, leere Anhänger. Leeres Volumen und wie viel Material es zum Auffüllen braucht.",
+ how_k:"So funktioniert's",how_h:"Drei Schritte. Etwa eine Minute.",how_sub:"Kein Massband, keine Drohne, kein Vermesser. Nur das iPhone in Ihrer Tasche.",
+ s1_h:"Scannen",s1_p:"Langsam um den Haufen gehen. Ein grünes Netz zeigt, was der LiDAR-Scanner schon erfasst hat.",
+ s2_h:"Fuss antippen",s2_p:"Punkte dort setzen, wo der Haufen auf den Boden trifft. Die Linie schliesst sich von selbst.",
+ s3_h:"Zahlen erhalten",s3_p:"Volumen, geschätztes Gewicht mit Bereich, Abmessungen und Scan-Qualität. In einem Projekt speichern oder teilen.",
+ b1:"pro Messung",b2:"Schüttgüter eingebaut",b3:"Modi: Haufen, Behälter, Löcher",b4:"Konten, Clouds oder Tracker",
+ f_k:"Gemacht für den Werkhof",f_h:"Alles nach dem Scan.",f_sub:"Messen ist nur die halbe Arbeit. CubiSnap hält Ihre Zahlen geordnet und versandbereit.",
+ f1_h:"Volumen zu Tonnen",f1_p:"Material wählen und das Gewicht mit realistischem Bereich erhalten. Eigene Materialien und Dichten hinzufügen.",
+ f2_h:"Kalibrieren mit der Waage",f2_p:"Eine Ladung gewogen? Wiegeschein eingeben, und CubiSnap passt die Dichte für Ihr Material an.",
+ f3_h:"Projekte & Verlauf",f3_p:"Messungen nach Baustelle gruppieren, mit Summen pro Projekt und einer Karte, wo jede Messung entstand.",
+ f4_h:"Berichte & CSV",f4_p:"Einen Bericht mit Fotos teilen oder alles als CSV für Excel oder die Buchhaltung exportieren.",
+ f5_h:"3D-Export",f5_p:"Das gescannte Netz als OBJ- oder PLY-Datei für CAD- und 3D-Programme weiterverwenden.",
+ f6_h:"Hilft beim guten Scan",f6_p:"Abdeckungsprüfung, Schritt-für-Schritt-Hinweise, eingebautes Licht und eine Anleitung mit echten Beispielen.",
+ sp_k:"Mehr als Haufen",sp_h:"Wie voll ist es? Wie viel zum Auffüllen?",sp_sub:"Zwei Fragen, die jede Baustelle täglich stellt, direkt vor Ort beantwortet.",
+ c1:"Füllstand von Mulden, Ladeflächen und Kübeln in Prozent",c2:"Leeres Volumen von Gruben, Gräben und Teichen",c3:"«Füllmenge»: die Tonnen Material, um ein Loch aufzufüllen",c4:"Funktioniert auf unebenem, geneigtem Boden und bei unregelmässigen Formen",c5:"Metrische oder imperiale Einheiten",
+ p_k:"Privat von Grund auf",p_h:"Ihre Baustelle. Ihre Daten. Ihr iPhone.",p_sub:"CubiSnap funktioniert ohne Konto und ohne Server. Messungen bleiben auf Ihrem Gerät, bis Sie sie teilen.",
+ p1:"Keine Anmeldung",p2:"Keine Cloud",p3:"Kein Tracking",p4:"Funktioniert offline",
+ q_h:"Gut zu wissen",
+ q1:"Welches iPhone oder iPad brauche ich?",a1:"Eines mit LiDAR-Scanner: iPhone 12 Pro oder Pro Max und jedes spätere Pro- oder Pro-Max-Modell oder ein iPad Pro mit LiDAR.",
+ q2:"Wie genau ist es?",a2:"Das LiDAR des iPhones misst innerhalb von etwa 5 Metern auf rund einen Zentimeter genau. Wie nah das Volumen kommt, hängt vor allem davon ab, wie vollständig der Haufen gescannt ist. Darum zeigt CubiSnap bei jedem Ergebnis die Scan-Qualität. Das Gewicht hängt zudem von der tatsächlichen Dichte ab, deshalb gibt es einen Bereich und die Kalibrierung mit einem Wiegeschein.",
+ q3:"Wie gross darf ein Haufen sein?",a3:"Der Scanner sieht etwa 5 Meter weit. Bei grossen Haufen rundherum gehen und jede Seite abschwenken.",
+ q4:"Brauche ich eine Internetverbindung?",a4:"Nein. Scannen, Messen und Speichern funktionieren offline. Nur die Karte und das Teilen nutzen das Netz.",
+ q5:"Kann ich die Zahlen für Rechnungen verwenden?",a5:"CubiSnap liefert Schätzungen. Für Abrechnungen mit einer Waage prüfen und mit der Kalibrierung künftige Messungen an Ihre Waage angleichen.",
+ fin_h:"Nicht schätzen. Knipsen.",fin_sub:"CubiSnap kommt bald in den App Store, für iPhone und iPad mit LiDAR.",fin_btn:"Fragen? Kontakt",
+ fin_note:"Volumen und Gewichte sind Schätzungen. Die Genauigkeit hängt von Scan-Abdeckung, Licht und der tatsächlichen Dichte des Materials ab.",
+ ch:"Schweiz",priv:"Datenschutz"
+};
+const EN={};
+document.querySelectorAll('[data-i18n]').forEach(e=>EN[e.dataset.i18n]=e.textContent);
+document.querySelectorAll('[data-i18n-html]').forEach(e=>EN[e.dataset.i18nHtml]=e.innerHTML);
+function setLang(l){
+  const d=l==='de'?DE:EN;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{const v=d[e.dataset.i18n];if(v!==undefined)e.textContent=v});
+  document.querySelectorAll('[data-i18n-html]').forEach(e=>{const v=d[e.dataset.i18nHtml];if(v!==undefined)e.innerHTML=v});
+  document.documentElement.lang=l;
+  document.getElementById('lang').textContent=l==='de'?'EN':'DE';
+  try{localStorage.setItem('lang',l)}catch(_){}
+}
+let start='en';
+try{start=localStorage.getItem('lang')||((navigator.language||'').toLowerCase().startsWith('de')?'de':'en')}catch(_){}
+if(location.hash==='#de'||location.hash==='#deutsch')start='de';
+if(start==='de')setLang('de');
+document.getElementById('lang').onclick=()=>setLang(document.documentElement.lang==='de'?'en':'de');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
 </body>
 </html>

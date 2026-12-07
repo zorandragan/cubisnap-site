@@ -1,7 +1,8 @@
 # CubiSnap website
 
-Start, support and privacy pages for the App Store listing (English and German).
-Plain HTML, no build step. Copy this folder into the public repository
+Landing page (index.html + site.css, English with a German switch), support and
+privacy pages (style.css) for the App Store listing. Plain HTML, no build step.
+Images and the hero video are in img/. Copy this folder into the public repository
 `zorandragan/cubisnap-site` and switch on GitHub Pages (Settings → Pages →
 Deploy from a branch → main / root).
 
